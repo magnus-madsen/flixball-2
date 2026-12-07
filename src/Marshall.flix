@@ -18,7 +18,7 @@ mod Marshall {
         velocity = getVelocity(p#body)
     }
 
-    pub def makePitch(box: MarshallBox): Pitch \ IO + Read[Global] = {
+    pub def makePitch(box: MarshallBox): Pitch \ { IO, Read[Global] } = {
         let players = box#players |> Map.mapWithKey(
             name -> match physPlayer ->
                 makePlayer(name, physPlayer)

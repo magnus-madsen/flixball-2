@@ -18,7 +18,7 @@ def main(): Unit \ Sys.Env + IO + Sys.Console = {
     }
 }
 
-def runAll(config: GameConfig, num: Int32): Unit \ IO + Sys.Console + Read[Global] + Write[Global] = {
+def runAll(config: GameConfig, num: Int32): Unit \ { IO, Sys.Console, Read[Global], Write[Global] } = {
     if (num <= 0) {
         ()
     } else {
